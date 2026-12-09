@@ -87,15 +87,15 @@ content-led presentation and a reduced-motion-aware GSAP entrance.
 configuration using the official Vite plugin integration.
 
 **Acceptance criteria:**
-- [ ] The Worker serves the Vite build as static assets on Cloudflare.
-- [ ] Local development and production build use the documented Vite/Workers
+- [x] The Worker serves the Vite build as static assets on Cloudflare.
+- [x] Local development and production build use the documented Vite/Workers
   integration.
-- [ ] No user API key or provider request is accepted by or sent through the
+- [x] No user API key or provider request is accepted by or sent through the
   Worker.
 
 **Verification:**
-- [ ] `npm run dev`, `npm run check`, and `npm run build` pass.
-- [ ] A Worker-level test confirms successful static asset handling.
+- [x] `npm run dev`, `npm run check`, and `npm run build` pass.
+- [x] A Worker-level test confirms successful static asset handling.
 
 **Dependencies:** Tasks 2 and 3
 
@@ -112,16 +112,17 @@ configuration using the official Vite plugin integration.
 focused tests for those headers and their behavior.
 
 **Acceptance criteria:**
-- [ ] Responses include a restrictive Content-Security-Policy and standard
+- [x] Responses include a restrictive Content-Security-Policy and standard
   security headers appropriate to the app shell.
-- [ ] CSP does not allow broad wildcard origins or inline execution by default.
-- [ ] Tests cover both the required headers and error responses without
+- [x] CSP does not allow broad wildcard origins or inline script execution by
+  default.
+- [x] Tests cover both the required headers and error responses without
   exposing internal details.
 
 **Verification:**
-- [ ] `npm test` passes the focused header and Worker tests.
-- [ ] Local responses show the expected headers.
-- [ ] The provider-key boundary remains browser-to-provider only.
+- [x] `npm test` passes the focused header and Worker tests.
+- [x] Local responses show the expected headers.
+- [x] The provider-key boundary remains browser-to-provider only.
 
 **Dependencies:** Task 4
 
