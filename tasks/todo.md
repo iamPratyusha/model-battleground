@@ -6,14 +6,14 @@
 fail-closed npm dependency-script policy before installing dependencies.
 
 **Acceptance criteria:**
-- [ ] Git ignores `node_modules`, build output, local environment files, and
+- [x] Git ignores `node_modules`, build output, local environment files, and
   Wrangler local state.
-- [ ] npm dependency lifecycle scripts are disabled by default.
-- [ ] The policy does not contain real credentials or tokens.
+- [x] npm dependency lifecycle scripts are disabled by default.
+- [x] The policy does not contain real credentials or tokens.
 
 **Verification:**
-- [ ] `npm config get ignore-scripts` reports `true` from the project root.
-- [ ] `git check-ignore` confirms representative local secret/build paths are
+- [x] `npm config get ignore-scripts` reports `true` from the project root.
+- [x] `git check-ignore` confirms representative local secret/build paths are
   ignored.
 
 **Dependencies:** None
@@ -33,13 +33,13 @@ the commands approved in the foundation spec.
 **Acceptance criteria:**
 - [ ] Compatible versions of React, Vite, TypeScript, GSAP, and the Cloudflare
   Vite integration are pinned and their official documentation is recorded.
-- [ ] `package.json` provides `dev`, `build`, `check`, and `test` scripts.
-- [ ] A committed `package-lock.json` supports deterministic installation.
+- [x] `package.json` provides `dev`, `build`, `check`, and `test` scripts.
+- [x] A committed `package-lock.json` supports deterministic installation.
 
 **Verification:**
-- [ ] `npm ci` completes from the lockfile.
-- [ ] `npm run check` and `npm run build` work after the app shell is added.
-- [ ] New dependency install scripts are reviewed before execution and any
+- [x] `npm ci` completes from the lockfile.
+- [x] `npm run check` and `npm run build` work after the site shell is added.
+- [x] New dependency install scripts are reviewed before execution and any
   allowed scripts follow the repository's least-privilege install policy.
 
 **Dependencies:** Task 1
@@ -53,30 +53,31 @@ the commands approved in the foundation spec.
 
 **Estimated scope:** Medium
 
-## Task 3: Creating the accessible application shell
+## Task 3: Creating the public website shell
 
-**Description:** Add the original React application shell with responsive
-presentation and a reduced-motion-aware GSAP entrance.
+**Description:** Add the original public website shell with responsive,
+content-led presentation and a reduced-motion-aware GSAP entrance.
 
 **Acceptance criteria:**
-- [ ] The app has an original title, a clear statement of its purpose, and no
-  fabricated benchmark or model-performance values.
-- [ ] The UI is keyboard-accessible and responsive at desktop and mobile widths.
-- [ ] GSAP animation is scoped, cleaned up, and disabled for reduced motion.
-- [ ] Unit tests verify the main heading and honest setup status.
+- [x] The website has a clear title and purpose, and no fabricated benchmark or
+  model-performance values.
+- [x] The page reads as a public product website, not an account dashboard.
+- [x] The UI is keyboard-accessible and responsive at desktop and mobile widths.
+- [x] GSAP animation is scoped, cleaned up, and disabled for reduced motion.
+- [x] Unit tests verify the main heading and honest setup status.
 
 **Verification:**
-- [ ] `npm test -- src/App.test.tsx` passes.
-- [ ] `npm run check` and `npm run build` pass.
-- [ ] Browser inspection confirms responsive layout and no console errors.
+- [x] `npm test -- src/Site.test.tsx` passes.
+- [x] `npm run check` and `npm run build` pass.
+- [x] Browser inspection confirms responsive layout and no console errors.
 
 **Dependencies:** Task 2
 
 **Files likely touched:**
 - `src/main.tsx`
-- `src/App.tsx`
-- `src/App.css`
-- `src/App.test.tsx`
+- `src/Site.tsx`
+- `src/Site.css`
+- `src/Site.test.tsx`
 
 **Estimated scope:** Medium
 

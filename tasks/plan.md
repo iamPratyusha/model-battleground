@@ -4,9 +4,10 @@ Source spec: [SPEC-cloudflare-foundation.md](../spec/SPEC-cloudflare-foundation.
 
 ## Overview
 
-Create the original Model Battleground app foundation as a React, TypeScript,
-and Vite application hosted by a Cloudflare Worker with static assets. Include
-the secure runtime baseline, developer commands, and the requested detailed
+Create the original Model Battleground public website foundation using React,
+TypeScript, and Vite, hosted by Cloudflare Workers with static assets. The
+design is content-led rather than a dashboard-style SaaS interface. Include the
+secure runtime baseline, developer commands, and the requested detailed
 architecture/workflow documentation. Do not implement battles, provider
 adapters, catalog data, or weekly ingestion in this module.
 
@@ -20,6 +21,7 @@ adapters, catalog data, or weekly ingestion in this module.
   supported providers directly from the browser using memory-only keys.
 - Begin with no persistent database. The model-catalog module will propose and
   approve its own catalog persistence/data-source design.
+- Treat the public site as the product: no account dashboard or sign-in flow.
 - Verify current Cloudflare, Vite, React, TypeScript, and GSAP documentation
   before selecting package versions or implementation APIs.
 
@@ -30,7 +32,7 @@ adapters, catalog data, or weekly ingestion in this module.
 - Add repository ignore rules and disable dependency lifecycle scripts by
   default.
 - Establish the npm/TypeScript/Vite/React toolchain and required scripts.
-- Add the minimal accessible application shell and local dev experience.
+- Add the minimal accessible public website shell and local dev experience.
 - Add the Cloudflare Worker/static-assets entry point and deployment config.
 
 ### Phase 2: Secure runtime

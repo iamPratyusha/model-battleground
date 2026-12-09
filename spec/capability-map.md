@@ -20,6 +20,8 @@ Build order: `cloudflare-foundation` → `battle-arena` and `model-catalog` →
 
 - Use original implementation, visual design, and copy; do not reuse code,
   assets, or prose from the FSL-licensed repository.
+- Present this as a public content-led website with interactive pages, not an
+  account dashboard or sign-in product.
 - Keep provider API keys in browser memory only and send them directly to
   providers that support browser requests. Do not persist keys or relay them
   through the app server.
