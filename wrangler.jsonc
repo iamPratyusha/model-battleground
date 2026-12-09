@@ -8,5 +8,14 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "MODEL_CATALOG",
+      "id": "0a1c90bd750348f5ad271d78c0bfd9ce"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 6 * * 1"]
   }
 }

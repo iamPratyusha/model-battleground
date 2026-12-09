@@ -1,6 +1,9 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { BattleArena } from "./features/battle/BattleArena";
+import { ModelCatalog } from "./features/catalog/ModelCatalog";
+import { useCatalog } from "./features/catalog/use-catalog";
 import "./Site.css";
 
 gsap.registerPlugin(useGSAP);
@@ -13,6 +16,7 @@ const stages = [
 
 export function Site() {
   const siteRef = useRef<HTMLDivElement>(null);
+  const catalog = useCatalog();
 
   useGSAP(
     () => {
@@ -50,8 +54,8 @@ export function Site() {
           </span>
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#format">The format</a>
-          <a href="#key-handling">Key handling</a>
+          <a href="#battle">Battle arena</a>
+          <a href="#models">Model rankings</a>
         </nav>
         <span className="site-header__edition">Independent model testing</span>
       </header>
@@ -72,12 +76,12 @@ export function Site() {
               speed, and cost using your own provider keys.
             </p>
             <div className="hero__actions" data-enter>
-              <a className="action-link" href="#format">
-                See how a battle works
+              <a className="action-link" href="#battle">
+                Enter the arena
               </a>
               <span className="status" role="status">
                 <span className="status__dot" aria-hidden="true" />
-                Foundation in progress
+                  Direct-to-provider beta
               </span>
             </div>
           </div>
@@ -134,27 +138,32 @@ export function Site() {
             <ul className="signal-list" aria-label="What a battle will compare">
               <li>Response quality</li>
               <li>Time to first token</li>
-              <li>Generation speed</li>
+              <li>Approximate generation speed</li>
+              <li>Returned token usage</li>
               <li>Estimated cost</li>
             </ul>
           </div>
         </section>
+
+        <BattleArena models={catalog.snapshot?.models ?? []} />
+        <ModelCatalog state={catalog} />
 
         <section
           className="privacy section-wrap"
           id="key-handling"
           aria-labelledby="privacy-title"
         >
-          <p className="eyebrow">02 / Your credentials</p>
+          <p className="eyebrow">04 / Your credentials</p>
           <div className="privacy__body">
-            <h2 id="privacy-title">Your key stays on your side.</h2>
+            <h2 id="privacy-title">Your key bypasses this website.</h2>
             <p>
-              The planned connection model keeps provider keys in page memory
-              and sends requests directly to supported providers. This website
-              will not store or relay those keys.
+              The battle sends your key and prompt from this browser to
+              OpenRouter, which routes each request to the selected model
+              provider. They are not sent through this site’s Worker or saved
+              by this page. Use a restricted key and avoid sensitive prompts.
             </p>
             <span className="privacy__note">
-              No account required / no key storage
+              Page memory only / direct provider requests
             </span>
           </div>
         </section>

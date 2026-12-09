@@ -3,11 +3,13 @@
 ## Current implementation
 
 Model Battleground is a public, content-led website, not an account dashboard.
-The current implementation is a React SPA built by Vite and served as static
-assets by a Cloudflare Worker. It contains an original landing-page shell,
-responsive comparison-flow illustration, reduced-motion-aware GSAP entrance,
-and a Worker security baseline. No model calls, API-key form, benchmark data,
-catalog endpoint, or scheduled refresh has shipped yet.
+The implementation is a React SPA built by Vite and served as static assets by
+a Cloudflare Worker. It contains an original landing page, an in-memory
+OpenRouter battle arena, a live model/pricing catalog, a scheduled-refresh
+foundation, reduced-motion-aware GSAP entrance, and a Worker security baseline.
+The catalog separately ranks available Artificial Analysis intelligence and
+coding indices alongside price and context, with source attribution and no
+fabricated composite score.
 
 ## Repository structure
 
@@ -19,13 +21,32 @@ model-battleground/
 │   ├── capability-map.md     # Approved product modules and shared constraints
 │   └── SPEC-cloudflare-foundation.md
 ├── src/
-│   ├── Site.tsx              # Current public page composition and copy
-│   ├── Site.css              # Current design system and responsive layout
-│   ├── main.tsx              # React mount and GSAP setup
+│   ├── features/
+│   │   ├── battle/
+│   │   │   ├── BattleArena.tsx       # BYOK form, bounded parallel requests, results
+│   │   │   ├── BattleForm.tsx        # Key, prompt, consent, model selection form
+│   │   │   ├── BattleModelPicker.tsx # Searchable bounded model selection
+│   │   │   ├── BattleResults.tsx     # Streaming output and response metrics
+│   │   │   └── openrouter-client.ts  # Direct OpenRouter SSE client and cost estimate
+│   │   └── catalog/
+│   │       ├── ModelCatalog.tsx      # Searchable and sortable public catalog
+│   │       ├── normalize.ts          # Upstream validation and safe-link allowlist
+│   │       ├── refresh.ts            # Bounded source fetch and KV persistence
+│   │       ├── types.ts              # Catalog snapshot contracts
+│   │       └── use-catalog.ts        # Same-origin catalog reader
+│   ├── shared/
+│   │   └── read-bounded-response.ts  # Bounded response reading for external input
+│   ├── Site.tsx              # Public page composition and GSAP entrance
+│   ├── Site.css              # Landing-page design system and responsive layout
+│   ├── main.tsx              # React mount
 │   └── worker/
-│       ├── index.ts          # Static-asset Worker and request boundary
+│       ├── index.ts          # Static assets, catalog endpoint, scheduled refresh
 │       └── security-headers.ts
 ├── tests/
+│   ├── catalog-normalize.test.ts
+│   ├── catalog-refresh.test.ts
+│   ├── openrouter-client.test.ts
+│   ├── read-bounded-response.test.ts
 │   ├── security-headers.test.ts
 │   └── worker.test.ts
 ├── tasks/
@@ -46,40 +67,57 @@ environment files are development state. They are ignored by Git.
 
 ### Static site delivery
 
-The Cloudflare Worker only serves the Vite asset binding. It allows `GET` and
-`HEAD`, rejects `/api` paths, and rejects common credential-like header and
-query-parameter names before forwarding a request to the asset binding. It
-does not make provider calls, accept model request bodies, or act as a proxy.
+The Cloudflare Worker serves the Vite asset binding and the public
+`GET /api/catalog` endpoint. It rejects non-read methods and credential-like
+header and query-parameter names. It does not accept or proxy battle requests.
 The `run_worker_first` setting ensures the Worker applies response headers to
 the SPA and its assets.
 
 Production responses receive a restrictive CSP, same-origin resource policies,
 referrer and permissions policies, MIME-sniffing protection, and clickjacking
-protection. HSTS is only added to HTTPS responses. Local Vite development uses
-a loopback-only CSP allowance for React's injected refresh preamble and HMR;
-the production CSP does not allow inline scripts. GSAP's inline style mutations
-are separately permitted through `style-src-attr`.
+protection. HSTS is only added to HTTPS responses. Production `connect-src`
+allows same-origin requests and only the OpenRouter origin needed by the battle
+client. Local Vite development additionally allows React's refresh preamble,
+loopback HMR, and OpenRouter requests; the development-only relaxations are not
+present in production, which does not allow inline scripts.
+GSAP's inline style mutations are separately permitted through
+`style-src-attr`.
 
-The production CSP currently sets `connect-src 'self'`. Before browser-to-
-provider battles are implemented, the battle module must specify the exact
-supported provider origins and add only those origins to `connect-src`.
+### BYOK battle flow
 
-### Planned provider-key flow
+The battle UI stores the OpenRouter key in component memory only. It submits
+the same bounded prompt to two or three selected models in parallel, directly
+to OpenRouter, with an explicit user consent step, no referrer or browser
+credentials, redirects blocked, and requests cancellable with a 90-second
+timeout. It bounds output to 512 tokens. Provider response text is rendered as
+escaped React text; provider error bodies are not shown. Latency and token
+usage are displayed when reported, and price is estimated only when the model
+listing and response both provide the required values.
+Provider responses are capped at 1 MB, and the catalog source response is
+capped at 2.5 MB before parsing.
+The client streams answer deltas into separate result lanes and records
+time-to-first-token. Approximate generation speed is calculated only when the
+provider returns completion-token usage.
 
-The approved BYOK design keeps keys in page memory and sends them from the
-browser directly to provider APIs that support browser-origin requests. A
-provider that blocks direct browser calls will be marked unsupported rather
-than silently proxied. The Worker must never receive those keys or model
-prompts.
+OpenRouter may route requests to downstream model providers. The API key and
+prompt therefore leave the browser and are visible to OpenRouter and the
+selected provider. Use a restricted key and avoid sensitive prompts. The
+project does not claim that external services do not retain request data.
 
-### Planned catalog and refresh
+### Catalog source and scheduled refresh
 
-Model rankings will be grouped by benchmark/category rather than collapsed
-into one composite score. Each metric will include source attribution and
-observation/update dates. A scheduled refresh will validate and normalize
-source data before publishing a snapshot. The catalog module spec will select
-its sources, persistence, stale-data behavior, and read path; these are not
-implemented or committed as architecture choices yet.
+`GET /api/catalog` reads a validated snapshot from Cloudflare KV and initializes
+it from the fixed OpenRouter Models API source when KV is empty. The Worker
+refresh handler validates and normalizes upstream data, including model IDs,
+prices, trusted links, and available Artificial Analysis indices provided by
+the OpenRouter Models API. Catalog data is sorted by one selected metric at a
+time; unavailable scores remain blank, and no composite score is fabricated.
+The index attribution links to the Artificial Analysis leaderboard.
+
+The production KV namespace binding and Monday 06:00 UTC Cron trigger are
+configured in `wrangler.jsonc`. The first deployment is still pending the
+account's `workers.dev` subdomain registration; persisted and scheduled
+refreshes become active after deployment.
 
 ## End-to-end workflow
 
@@ -93,44 +131,41 @@ flowchart LR
   worker -->|ASSETS binding| assets[Vite static assets]
   worker -->|CSP and security headers| browser
 
-  subgraph planned_battle[Planned: battle arena]
+  subgraph battle[Browser-to-provider battle]
     prompt[Shared user prompt]
-    keys[Provider keys in page memory]
-    adapters[Provider adapters with explicit browser support]
-    providers[Supported provider APIs]
-    prompt -.-> adapters
-    keys -. direct request only .-> adapters
-    adapters -. prompt and key never transit the Worker .-> providers
-    providers -. independent streamed responses .-> browser
+    keys[OpenRouter key in page memory]
+    client[Bounded OpenRouter client]
+    providers[OpenRouter and selected model providers]
+    prompt --> client
+    keys --> client
+    client -->|Direct HTTPS; Worker bypassed| providers
+    providers -->|Parallel results| browser
   end
-  browser -. future .-> prompt
+  browser --> prompt
 
-  subgraph planned_catalog[Planned: model catalog]
-    catalogPage[Rankings by benchmark/category]
-    snapshot[Validated catalog snapshot]
-    catalogRead[Read-only catalog delivery]
-    snapshot -.-> catalogRead
-    catalogRead -.-> catalogPage
+  subgraph catalog[Catalog]
+    catalogPage[Searchable model and pricing catalog]
+    catalogRead[GET /api/catalog]
+    snapshot[Validated KV snapshot]
+    catalogPage -->|Same-origin read| catalogRead
+    catalogRead --> snapshot
   end
-  browser -. future .-> catalogPage
+  browser --> catalogPage
 
-  subgraph planned_refresh[Planned: weekly refresh]
-    schedule[Cloudflare scheduled trigger]
+  subgraph refresh[Weekly refresh foundation; config pending]
+    schedule[Cloudflare Cron trigger]
     ingest[Source ingestion and normalization]
-    sources[Open model and pricing sources]
-    validate[Validation, provenance, and freshness checks]
-    storage[Catalog persistence: decide in module spec]
-    schedule -.-> ingest
-    ingest -.-> sources
-    sources -.-> validate
-    validate -.-> storage
-    storage -.-> snapshot
+    sources[OpenRouter public Models API]
+    schedule --> ingest
+    ingest --> sources
+    sources --> snapshot
   end
 
   classDef shipped fill:#d8f09a,stroke:#455b32,color:#14200d;
-  classDef planned fill:#f4efe4,stroke:#8d806b,color:#302b24,stroke-dasharray:5 5;
   class visitor,browser,worker,assets shipped;
-  class prompt,keys,adapters,providers,catalogPage,snapshot,catalogRead,schedule,ingest,sources,validate,storage planned;
+  class prompt,keys,client,providers,catalogPage,catalogRead,snapshot,ingest,sources shipped;
+  classDef pending fill:#f4efe4,stroke:#8d806b,color:#302b24,stroke-dasharray:5 5;
+  class schedule pending;
 ```
 
 ## Commands
@@ -163,3 +198,8 @@ workflow.
 - [TypeScript handbook](https://www.typescriptlang.org/docs/)
 - [GSAP React integration](https://gsap.com/resources/React/)
 - [npm configuration](https://docs.npmjs.com/cli/v11/using-npm/config)
+- [OpenRouter Models API](https://openrouter.ai/docs/api_reference/models.md)
+- [Artificial Analysis model leaderboard](https://artificialanalysis.ai/leaderboards/models)
+- [OpenRouter chat completions API](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion)
+- [OpenRouter streaming](https://openrouter.ai/docs/api-reference/streaming)
+- [OpenRouter API key security](https://openrouter.ai/docs/faq#should-i-use-a-separate-api-key-for-each-application)

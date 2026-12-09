@@ -1,0 +1,180 @@
+.catalog {
+  align-items: start;
+}
+
+.catalog__body {
+  min-width: 0;
+}
+
+.catalog__intro {
+  max-width: 39rem;
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.catalog__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 0.62rem var(--mono);
+  text-transform: uppercase;
+}
+
+.catalog__controls {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) repeat(2, minmax(10rem, 0.55fr));
+  gap: 0.8rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.catalog__controls label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+  font: 0.62rem var(--mono);
+  text-transform: uppercase;
+}
+
+.catalog__controls input,
+.catalog__controls select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--paper);
+  font: 0.78rem "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+.catalog__controls input:focus-visible,
+.catalog__controls select:focus-visible,
+.catalog__table-wrap:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.catalog__table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog__table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.catalog__table th {
+  padding: 0.8rem 0.65rem;
+  color: var(--muted);
+  font: 0.59rem var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.catalog__table td {
+  padding: 0.95rem 0.65rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.catalog__table td:first-child {
+  min-width: 15rem;
+  color: var(--paper);
+  white-space: normal;
+}
+
+.catalog__rank {
+  display: inline-block;
+  width: 2rem;
+  color: var(--signal);
+  font: 0.62rem var(--mono);
+}
+
+.catalog__model-name {
+  display: inline;
+  font-weight: 650;
+}
+
+.catalog__provider {
+  display: block;
+  margin: 0.25rem 0 0 2rem;
+  color: var(--muted);
+  font: 0.59rem var(--mono);
+}
+
+.catalog__links {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.catalog__links a {
+  color: var(--signal);
+  font-size: 0.72rem;
+}
+
+.catalog__state {
+  padding: 1.2rem;
+  border-left: 2px solid var(--signal);
+  background: var(--surface);
+  color: var(--paper);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.catalog__state--error {
+  border-color: var(--warm);
+}
+
+.catalog__footnote {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 1200px) {
+  .catalog__controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .catalog__controls label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .catalog__meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog__controls label:first-child {
+    grid-column: auto;
+  }
+}

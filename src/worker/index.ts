@@ -1,9 +1,15 @@
 import { withSecurityHeaders } from "./security-headers";
+import {
+  readCatalog,
+  refreshCatalog,
+  type CatalogStore,
+} from "../features/catalog/refresh";
 
 export interface WorkerEnv {
   readonly ASSETS: {
     fetch(request: Request): Promise<Response>;
   };
+  readonly MODEL_CATALOG: CatalogStore;
 }
 
 const CREDENTIAL_FIELD_PATTERN =
@@ -49,6 +55,41 @@ function secureResponse(request: Request, response: Response): Response {
   });
 }
 
+async function serveCatalog(
+  request: Request,
+  store: CatalogStore,
+): Promise<Response> {
+  try {
+    const cachedSnapshot = await readCatalog(store);
+    const needsBenchmarkRefresh =
+      cachedSnapshot?.models.some(
+        (model) => model.artificialAnalysis === undefined,
+      ) ?? false;
+    const snapshot =
+      cachedSnapshot === null || needsBenchmarkRefresh
+        ? await refreshCatalog(store)
+        : cachedSnapshot;
+    return secureResponse(
+      request,
+      new Response(request.method === "HEAD" ? null : JSON.stringify(snapshot), {
+        headers: {
+          "Cache-Control": "no-store",
+          "Content-Type": "application/json; charset=utf-8",
+        },
+      }),
+    );
+  } catch (error) {
+    console.error(
+      "Catalog request failed.",
+      error instanceof Error ? error.message : "Unknown error.",
+    );
+    return respond(request, 503, "Catalog temporarily unavailable.", {
+      "Cache-Control": "no-store",
+      "Retry-After": "60",
+    });
+  }
+}
+
 const worker = {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -67,6 +108,10 @@ const worker = {
       );
     }
 
+    if (url.pathname === "/api/catalog") {
+      return serveCatalog(request, env.MODEL_CATALOG);
+    }
+
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
       return respond(request, 404, "Not Found");
     }
@@ -76,6 +121,21 @@ const worker = {
     } catch {
       console.error("Static asset fetch failed.");
       return respond(request, 500, "Internal Server Error");
+    }
+  },
+
+  async scheduled(
+    _controller: { cron: string; scheduledTime: number },
+    env: WorkerEnv,
+  ): Promise<void> {
+    try {
+      await refreshCatalog(env.MODEL_CATALOG);
+    } catch (error) {
+      console.error(
+        "Scheduled catalog refresh failed.",
+        error instanceof Error ? error.message : "Unknown error.",
+      );
+      throw error;
     }
   },
 };

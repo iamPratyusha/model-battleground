@@ -7,6 +7,7 @@ describe("Worker security headers", () => {
     const policy = response.headers.get("Content-Security-Policy");
 
     expect(policy).toContain("default-src 'self'");
+    expect(policy).toContain("connect-src 'self' https://openrouter.ai");
     expect(policy).toContain("script-src 'self'");
     expect(policy).toContain("script-src-attr 'none'");
     expect(policy).toContain("frame-ancestors 'none'");
@@ -55,6 +56,9 @@ describe("Worker security headers", () => {
 
     expect(development.headers.get("Content-Security-Policy")).toContain(
       "script-src 'self' 'unsafe-inline'",
+    );
+    expect(development.headers.get("Content-Security-Policy")).toContain(
+      "connect-src 'self' https://openrouter.ai",
     );
     expect(production.headers.get("Content-Security-Policy")).toContain(
       "script-src 'self'",

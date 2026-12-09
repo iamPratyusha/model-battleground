@@ -1,16 +1,22 @@
 # Model Battleground
 
 Model Battleground is a public website for comparing AI models on the same
-prompt and exploring source-backed model rankings. This repository is a
-clean-room implementation; the battle arena, model catalog, and weekly refresh
-are planned modules and are not implemented yet.
+prompt and exploring source-backed model listings. This repository is a
+clean-room implementation.
 
 ## Current status
 
-The current release is the public website shell and Cloudflare foundation. It
-does not send provider requests, collect API keys, or publish benchmark data.
-The Worker serves static files only and rejects API routes, non-read requests,
-and requests with credential-like headers or query parameters.
+The website includes a BYOK battle arena using OpenRouter, a live model and
+pricing catalog, and a Cloudflare Worker catalog endpoint. The browser sends
+the user's OpenRouter key and prompt directly to OpenRouter; the Worker never
+receives either. The catalog is sourced from OpenRouter's public Models API,
+including separately sortable Artificial Analysis intelligence and coding
+indices where that API reports them. Missing scores are left blank rather than
+estimated or combined into a composite rank.
+
+The Cloudflare KV namespace and Monday 06:00 UTC Cron trigger are configured.
+The first production deployment is still pending the account's `workers.dev`
+subdomain registration; scheduled refresh will become active after deployment.
 
 ## Development
 
@@ -34,16 +40,17 @@ place when installing or updating dependencies.
 
 ## Security boundaries
 
-- Production credentials and model prompts are not stored or relayed by this
-  project.
-- Future BYOK support is limited to provider APIs that can be called safely
-  from a browser. Keys will stay in page memory and go directly to those
-  providers.
-- Production CSP allows same-origin connections only until a future provider
-  module adds an explicit provider-origin allowlist.
+- The OpenRouter key is held in page memory and is not saved to browser storage.
+  The page sends it and the prompt directly to OpenRouter, then the selected
+  model provider. Use a restricted key and avoid sending sensitive prompts.
+- The Worker accepts only read requests and serves the public catalog; it does
+  not proxy or log battle requests.
+- Production CSP allows same-origin connections plus the explicit OpenRouter
+  origin required for browser-to-provider requests.
 - Local Vite development uses a separate CSP allowance for the React refresh
-  preamble and loopback HMR. That allowance is not present in production.
+  preamble, loopback HMR, and OpenRouter requests. Development-only allowances
+  are not present in production.
 
 See [docs/architecture.md](docs/architecture.md) for the file responsibilities,
-security model, official implementation references, and the planned end-to-end
-workflow.
+trust boundaries, refresh prerequisites, official implementation references,
+and end-to-end workflow.

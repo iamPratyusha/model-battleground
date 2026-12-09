@@ -11,7 +11,7 @@ const SECURITY_HEADERS = {
 const PRODUCTION_CSP = [
   "default-src 'self'",
   "base-uri 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://openrouter.ai",
   "font-src 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
@@ -28,7 +28,7 @@ const PRODUCTION_CSP = [
 const DEVELOPMENT_CSP = [
   "default-src 'self'",
   "base-uri 'self'",
-  "connect-src 'self' ws://localhost:* ws://127.0.0.1:*",
+  "connect-src 'self' https://openrouter.ai ws://localhost:* ws://127.0.0.1:*",
   "font-src 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",

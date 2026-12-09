@@ -169,7 +169,8 @@ deploy the public app to the approved `workers.dev` target.
 **Acceptance criteria:**
 - [ ] Type check, tests, production build, and dependency audit complete with
   no unmitigated reachable critical/high findings.
-- [ ] The app deploys successfully to `workers.dev`.
+- [ ] The app deploys successfully to `workers.dev` (blocked until the
+  Cloudflare account's `workers.dev` subdomain is registered).
 - [ ] The public URL responds successfully with expected security headers.
 - [ ] The FSL source repository remains unchanged.
 
@@ -187,6 +188,21 @@ deploy the public app to the approved `workers.dev` target.
 in `README.md` if useful.
 
 **Estimated scope:** Small
+
+## Product modules delivered
+
+- [x] Browser-only OpenRouter BYOK arena with consent, request bounds,
+  cancellation, timeout, streaming responses, time-to-first-token,
+  approximate generation speed, token usage, and key-memory-only handling.
+- [x] Searchable/sortable public model and pricing catalog sourced from
+  OpenRouter; no fabricated benchmark values.
+- [x] Add source-backed Artificial Analysis indices from the OpenRouter Models
+  API; unavailable metrics are omitted, and each available benchmark is ranked
+  separately.
+- [x] Cloudflare KV catalog persistence and Monday 06:00 UTC scheduled refresh
+  configured for production.
+- [ ] Deploy and verify the weekly refresh after registering the account's
+  `workers.dev` subdomain.
 
 ## Checkpoint: Foundation complete
 

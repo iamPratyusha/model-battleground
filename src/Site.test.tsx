@@ -11,9 +11,13 @@ describe("Site", () => {
     expect(markup).toContain("Model Battleground");
   });
 
-  it("clearly labels the current setup as in progress", () => {
+  it("presents the battle arena, model catalog, and direct-provider status", () => {
     const markup = renderToStaticMarkup(<Site />);
 
-    expect(markup).toContain("Foundation in progress");
+    expect(markup).toContain("Direct-to-provider beta");
+    expect(markup).toContain("OpenRouter API key");
+    expect(markup).toContain("Model rankings");
+    expect(markup).toContain("The model catalog is not available yet.");
+    expect(markup).toContain("Your key bypasses this website.");
   });
 });
