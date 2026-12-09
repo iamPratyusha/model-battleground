@@ -53,37 +53,59 @@ the commands approved in the foundation spec.
 
 **Estimated scope:** Medium
 
-## Task 3: Creating the Cloudflare application shell
+## Task 3: Creating the accessible application shell
 
-**Description:** Add the minimal accessible React shell and Cloudflare Worker
-entry point configured to serve the built static assets.
+**Description:** Add the original React application shell with responsive
+presentation and a reduced-motion-aware GSAP entrance.
 
 **Acceptance criteria:**
-- [ ] The app has an original, non-placeholder title and a clear statement of
-  its purpose.
-- [ ] The Worker serves the Vite build as static assets on Cloudflare.
-- [ ] Local development and production build use the documented Vite/Workers
-  integration, verified against official docs.
-- [ ] No user API key or provider request is accepted by or sent through the
-  Worker.
+- [ ] The app has an original title, a clear statement of its purpose, and no
+  fabricated benchmark or model-performance values.
+- [ ] The UI is keyboard-accessible and responsive at desktop and mobile widths.
+- [ ] GSAP animation is scoped, cleaned up, and disabled for reduced motion.
+- [ ] Unit tests verify the main heading and honest setup status.
 
 **Verification:**
-- [ ] `npm run dev` serves the app locally.
+- [ ] `npm test -- src/App.test.tsx` passes.
 - [ ] `npm run check` and `npm run build` pass.
-- [ ] A Worker-level test confirms successful static asset handling.
+- [ ] Browser inspection confirms responsive layout and no console errors.
 
 **Dependencies:** Task 2
 
 **Files likely touched:**
 - `src/main.tsx`
 - `src/App.tsx`
-- `src/worker/index.ts`
-- `src/vite-env.d.ts`
-- `wrangler.jsonc`
+- `src/App.css`
+- `src/App.test.tsx`
 
 **Estimated scope:** Medium
 
-## Task 4: Hardening and testing Worker responses
+## Task 4: Configuring Cloudflare static hosting
+
+**Description:** Add the Cloudflare Worker entry point and static-asset
+configuration using the official Vite plugin integration.
+
+**Acceptance criteria:**
+- [ ] The Worker serves the Vite build as static assets on Cloudflare.
+- [ ] Local development and production build use the documented Vite/Workers
+  integration.
+- [ ] No user API key or provider request is accepted by or sent through the
+  Worker.
+
+**Verification:**
+- [ ] `npm run dev`, `npm run check`, and `npm run build` pass.
+- [ ] A Worker-level test confirms successful static asset handling.
+
+**Dependencies:** Tasks 2 and 3
+
+**Files likely touched:**
+- `src/worker/index.ts`
+- `wrangler.jsonc`
+- `tests/worker.test.ts`
+
+**Estimated scope:** Small
+
+## Task 5: Hardening and testing Worker responses
 
 **Description:** Add restrictive security headers to Worker responses and
 focused tests for those headers and their behavior.
@@ -100,7 +122,7 @@ focused tests for those headers and their behavior.
 - [ ] Local responses show the expected headers.
 - [ ] The provider-key boundary remains browser-to-provider only.
 
-**Dependencies:** Task 3
+**Dependencies:** Task 4
 
 **Files likely touched:**
 - `src/worker/index.ts`
@@ -110,7 +132,7 @@ focused tests for those headers and their behavior.
 
 **Estimated scope:** Medium
 
-## Task 5: Documenting structure and end-to-end workflow
+## Task 6: Documenting structure and end-to-end workflow
 
 **Description:** Write the requested detailed project-structure explanation
 and Mermaid diagram, and align the README with the actual scripts and layout.
@@ -129,7 +151,7 @@ and Mermaid diagram, and align the README with the actual scripts and layout.
 - [ ] Every documented command exists in `package.json`.
 - [ ] No implementation details are copied from the FSL-licensed repository.
 
-**Dependencies:** Task 3
+**Dependencies:** Tasks 3 and 4
 
 **Files likely touched:**
 - `docs/architecture.md`
@@ -137,7 +159,7 @@ and Mermaid diagram, and align the README with the actual scripts and layout.
 
 **Estimated scope:** Small
 
-## Task 6: Verifying and deploying the foundation
+## Task 7: Verifying and deploying the foundation
 
 **Description:** Run the full foundation checks, audit the dependency tree, and
 deploy the public app to the approved `workers.dev` target.
@@ -157,7 +179,7 @@ deploy the public app to the approved `workers.dev` target.
 - [ ] `npx wrangler deploy`, followed by an HTTP check of the deployment and
   response headers.
 
-**Dependencies:** Tasks 2, 3, 4, and 5
+**Dependencies:** Tasks 2, 3, 4, 5, and 6
 
 **Files likely touched:** None expected; deployment metadata may be recorded
 in `README.md` if useful.
