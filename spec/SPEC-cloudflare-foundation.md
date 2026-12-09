@@ -6,12 +6,15 @@ Status: approved
 
 Create the clean-room foundation for Model Battleground in a new project
 directory, separate from the FSL-licensed source repository. Establish a
-Cloudflare-deployable web app and its secure development workflow without
-implementing the battle, model catalog, or scheduled data ingestion features.
+Cloudflare-deployable public website with a content-led visual direction, not a
+dashboard-style SaaS interface. The finished site will include interactive
+battle and model-ranking pages, but those features and scheduled data
+ingestion are covered by their own module specs.
 
-The app's visual identity and implementation must be original. The first
-release is a public web application hosted on Cloudflare at a `workers.dev`
-URL. A custom domain can be considered later with the user's approval.
+The website's visual identity and implementation must be original. Visitors do
+not need user accounts. The first release is hosted on Cloudflare at a
+`workers.dev` URL. A custom domain can be considered later with the user's
+approval.
 
 ## Tech Stack
 
@@ -45,7 +48,7 @@ model-battleground/
 │   └── architecture.md   # Detailed structure and end-to-end Mermaid workflow
 ├── spec/                 # Approved capability map and module specs
 ├── src/
-│   ├── app/              # Application entry and route composition
+│   ├── site/             # Public site shell, navigation, and page composition
 │   ├── components/       # Shared accessible UI components
 │   ├── features/
 │   │   ├── battle/       # Model battle UI and provider adapters
@@ -118,7 +121,8 @@ validation logic.
 
 - A new independent project exists under `model-battleground/`; the cloned
   FSL repository remains unchanged.
-- The app can run locally and build as a Cloudflare Worker with static assets.
+- The website can run locally and build for Cloudflare Workers with static
+  assets.
 - The project has the commands listed above and a committed dependency lockfile.
 - `docs/architecture.md` explains the project structure and end-to-end workflow
   with a Mermaid diagram, including the planned battle, catalog, and refresh
