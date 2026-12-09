@@ -1,6 +1,30 @@
 # Cloudflare Foundation Tasks
 
-## Task 1: Establishing the web toolchain
+## Task 1: Adding secure repository defaults
+
+**Description:** Add standard generated-file/secret ignore rules and a
+fail-closed npm dependency-script policy before installing dependencies.
+
+**Acceptance criteria:**
+- [ ] Git ignores `node_modules`, build output, local environment files, and
+  Wrangler local state.
+- [ ] npm dependency lifecycle scripts are disabled by default.
+- [ ] The policy does not contain real credentials or tokens.
+
+**Verification:**
+- [ ] `npm config get ignore-scripts` reports `true` from the project root.
+- [ ] `git check-ignore` confirms representative local secret/build paths are
+  ignored.
+
+**Dependencies:** None
+
+**Files likely touched:**
+- `.gitignore`
+- `.npmrc`
+
+**Estimated scope:** Small
+
+## Task 2: Establishing the web toolchain
 
 **Description:** Verify current official documentation for the selected stack,
 then create a reproducible npm, TypeScript, React, and Vite project setup with
@@ -18,7 +42,7 @@ the commands approved in the foundation spec.
 - [ ] New dependency install scripts are reviewed before execution and any
   allowed scripts follow the repository's least-privilege install policy.
 
-**Dependencies:** None
+**Dependencies:** Task 1
 
 **Files likely touched:**
 - `package.json`
@@ -29,7 +53,7 @@ the commands approved in the foundation spec.
 
 **Estimated scope:** Medium
 
-## Task 2: Creating the Cloudflare application shell
+## Task 3: Creating the Cloudflare application shell
 
 **Description:** Add the minimal accessible React shell and Cloudflare Worker
 entry point configured to serve the built static assets.
@@ -48,7 +72,7 @@ entry point configured to serve the built static assets.
 - [ ] `npm run check` and `npm run build` pass.
 - [ ] A Worker-level test confirms successful static asset handling.
 
-**Dependencies:** Task 1
+**Dependencies:** Task 2
 
 **Files likely touched:**
 - `src/main.tsx`
@@ -59,7 +83,7 @@ entry point configured to serve the built static assets.
 
 **Estimated scope:** Medium
 
-## Task 3: Hardening and testing Worker responses
+## Task 4: Hardening and testing Worker responses
 
 **Description:** Add restrictive security headers to Worker responses and
 focused tests for those headers and their behavior.
@@ -76,7 +100,7 @@ focused tests for those headers and their behavior.
 - [ ] Local responses show the expected headers.
 - [ ] The provider-key boundary remains browser-to-provider only.
 
-**Dependencies:** Task 2
+**Dependencies:** Task 3
 
 **Files likely touched:**
 - `src/worker/index.ts`
@@ -86,7 +110,7 @@ focused tests for those headers and their behavior.
 
 **Estimated scope:** Medium
 
-## Task 4: Documenting structure and end-to-end workflow
+## Task 5: Documenting structure and end-to-end workflow
 
 **Description:** Write the requested detailed project-structure explanation
 and Mermaid diagram, and align the README with the actual scripts and layout.
@@ -105,7 +129,7 @@ and Mermaid diagram, and align the README with the actual scripts and layout.
 - [ ] Every documented command exists in `package.json`.
 - [ ] No implementation details are copied from the FSL-licensed repository.
 
-**Dependencies:** Task 2
+**Dependencies:** Task 3
 
 **Files likely touched:**
 - `docs/architecture.md`
@@ -113,7 +137,7 @@ and Mermaid diagram, and align the README with the actual scripts and layout.
 
 **Estimated scope:** Small
 
-## Task 5: Verifying and deploying the foundation
+## Task 6: Verifying and deploying the foundation
 
 **Description:** Run the full foundation checks, audit the dependency tree, and
 deploy the public app to the approved `workers.dev` target.
@@ -133,7 +157,7 @@ deploy the public app to the approved `workers.dev` target.
 - [ ] `npx wrangler deploy`, followed by an HTTP check of the deployment and
   response headers.
 
-**Dependencies:** Tasks 1, 2, 3, and 4
+**Dependencies:** Tasks 2, 3, 4, and 5
 
 **Files likely touched:** None expected; deployment metadata may be recorded
 in `README.md` if useful.

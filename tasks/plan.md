@@ -27,6 +27,8 @@ adapters, catalog data, or weekly ingestion in this module.
 
 ### Phase 1: Project scaffold
 
+- Add repository ignore rules and disable dependency lifecycle scripts by
+  default.
 - Establish the npm/TypeScript/Vite/React toolchain and required scripts.
 - Add the minimal accessible application shell and local dev experience.
 - Add the Cloudflare Worker/static-assets entry point and deployment config.
