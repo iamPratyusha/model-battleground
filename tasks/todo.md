@@ -167,7 +167,7 @@ and Mermaid diagram, and align the README with the actual scripts and layout.
 deploy the public app to the approved `workers.dev` target.
 
 **Acceptance criteria:**
-- [ ] Type check, tests, production build, and dependency audit complete with
+- [x] Type check, tests, production build, and dependency audit complete with
   no unmitigated reachable critical/high findings.
 - [ ] The app deploys successfully to `workers.dev` (blocked until the
   Cloudflare account's `workers.dev` subdomain is registered).
@@ -175,10 +175,10 @@ deploy the public app to the approved `workers.dev` target.
 - [ ] The FSL source repository remains unchanged.
 
 **Verification:**
-- [ ] `npm run check`
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] `npm audit`
+- [x] `npm run check`
+- [x] `npm test`
+- [x] `npm run build`
+- [x] `npm audit`
 - [ ] `npx wrangler deploy`, followed by an HTTP check of the deployment and
   response headers.
 
