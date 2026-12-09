@@ -31,7 +31,7 @@ then create a reproducible npm, TypeScript, React, and Vite project setup with
 the commands approved in the foundation spec.
 
 **Acceptance criteria:**
-- [ ] Compatible versions of React, Vite, TypeScript, GSAP, and the Cloudflare
+- [x] Compatible versions of React, Vite, TypeScript, GSAP, and the Cloudflare
   Vite integration are pinned and their official documentation is recorded.
 - [x] `package.json` provides `dev`, `build`, `check`, and `test` scripts.
 - [x] A committed `package-lock.json` supports deterministic installation.
@@ -140,18 +140,18 @@ focused tests for those headers and their behavior.
 and Mermaid diagram, and align the README with the actual scripts and layout.
 
 **Acceptance criteria:**
-- [ ] `docs/architecture.md` explains each major directory and its
+- [x] `docs/architecture.md` explains each major directory and its
   responsibility.
-- [ ] A Mermaid diagram shows the planned end-to-end flow across the browser,
+- [x] A Mermaid diagram shows the planned end-to-end flow across the browser,
   battle providers, model catalog, scheduled refresh, and Cloudflare runtime.
-- [ ] Planned, not-yet-implemented modules are clearly labeled.
-- [ ] README commands and structure match the implementation.
+- [x] Planned, not-yet-implemented modules are clearly labeled.
+- [x] README commands and structure match the implementation.
 
 **Verification:**
-- [ ] Mermaid syntax is valid in a compatible renderer or a project-available
+- [x] Mermaid syntax is valid in a compatible renderer or a project-available
   diagram check.
-- [ ] Every documented command exists in `package.json`.
-- [ ] No implementation details are copied from the FSL-licensed repository.
+- [x] Every documented command exists in `package.json`.
+- [x] No implementation details are copied from the FSL-licensed repository.
 
 **Dependencies:** Tasks 3 and 4
 
