@@ -158,6 +158,7 @@ export function ModelCatalog({ state }: { state: CatalogState }) {
         model.artificialAnalysis?.codingIndex !== null &&
         model.artificialAnalysis?.codingIndex !== undefined,
     ) ?? false;
+  const scoreCount = Number(hasIntelligenceScores) + Number(hasCodingScores);
 
   return (
     <section
@@ -252,16 +253,27 @@ export function ModelCatalog({ state }: { state: CatalogState }) {
               </label>
             </div>
 
-            <div
-              aria-label="Model ranking results"
-              className="catalog__table-wrap"
-              role="region"
-              tabIndex={0}
-            >
-              <table className="catalog__table">
+            <div className="catalog__table-wrap">
+              <table
+                className={`catalog__table catalog__table--scores-${scoreCount}`}
+              >
                 <caption className="visually-hidden">
                   Models ranked by the selected metric
                 </caption>
+                <colgroup>
+                  <col className="catalog__column--model" />
+                  <col className="catalog__column--access" />
+                  <col className="catalog__column--context" />
+                  <col className="catalog__column--price" />
+                  <col className="catalog__column--price" />
+                  {hasIntelligenceScores && (
+                    <col className="catalog__column--score" />
+                  )}
+                  {hasCodingScores && (
+                    <col className="catalog__column--score" />
+                  )}
+                  <col className="catalog__column--sources" />
+                </colgroup>
                 <thead>
                   <tr>
                     <th scope="col">Model</th>
@@ -292,24 +304,72 @@ export function ModelCatalog({ state }: { state: CatalogState }) {
                       </td>
                       <td>
                         {model.isOpenWeight ? "Open weights" : "Hosted"}
+                        <span
+                          aria-hidden="true"
+                          className="catalog__mobile-label"
+                        >
+                          Access
+                        </span>
                       </td>
-                      <td>{contextLabel(model.contextTokens)}</td>
-                      <td>{priceLabel(model.inputUsdPerMillion)}</td>
-                      <td>{priceLabel(model.outputUsdPerMillion)}</td>
+                      <td>
+                        {contextLabel(model.contextTokens)}
+                        <span
+                          aria-hidden="true"
+                          className="catalog__mobile-label"
+                        >
+                          Context
+                        </span>
+                      </td>
+                      <td>
+                        {priceLabel(model.inputUsdPerMillion)}
+                        <span
+                          aria-hidden="true"
+                          className="catalog__mobile-label"
+                        >
+                          Input / 1M
+                        </span>
+                      </td>
+                      <td>
+                        {priceLabel(model.outputUsdPerMillion)}
+                        <span
+                          aria-hidden="true"
+                          className="catalog__mobile-label"
+                        >
+                          Output / 1M
+                        </span>
+                      </td>
                       {hasIntelligenceScores && (
                         <td>
                           {scoreLabel(
                             model.artificialAnalysis?.intelligenceIndex,
                           )}
+                          <span
+                            aria-hidden="true"
+                            className="catalog__mobile-label"
+                          >
+                            AA intelligence
+                          </span>
                         </td>
                       )}
                       {hasCodingScores && (
                         <td>
                           {scoreLabel(model.artificialAnalysis?.codingIndex)}
+                          <span
+                            aria-hidden="true"
+                            className="catalog__mobile-label"
+                          >
+                            AA coding
+                          </span>
                         </td>
                       )}
                       <td>
                         <ModelLinks model={model} />
+                        <span
+                          aria-hidden="true"
+                          className="catalog__mobile-label"
+                        >
+                          Sources
+                        </span>
                       </td>
                     </tr>
                   ))}

@@ -20,4 +20,10 @@ describe("Site", () => {
     expect(markup).toContain("The model catalog is not available yet.");
     expect(markup).toContain("Your key bypasses this website.");
   });
+
+  it("uses the mascot image in both wordmarks", () => {
+    const markup = renderToStaticMarkup(<Site />);
+
+    expect(markup.match(/src="\/mascot\.png"/g)).toHaveLength(2);
+  });
 });

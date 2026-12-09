@@ -80,14 +80,13 @@ a:focus-visible {
 }
 
 .wordmark__symbol {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--signal);
-  color: var(--signal);
-  font: 600 0.65rem var(--mono);
-  letter-spacing: -0.08em;
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 24%;
+  background: #f0f0f0;
+  object-fit: cover;
 }
 
 .wordmark__name {
@@ -393,8 +392,8 @@ a:focus-visible {
 }
 
 .wordmark--footer .wordmark__symbol {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .site-footer p {

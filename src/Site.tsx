@@ -44,9 +44,12 @@ export function Site() {
 
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Model Battleground home">
-          <span className="wordmark__symbol" aria-hidden="true">
-            MB
-          </span>
+          <img
+            alt=""
+            aria-hidden="true"
+            className="wordmark__symbol"
+            src="/mascot.png"
+          />
           <span className="wordmark__name">
             Model
             <br />
@@ -171,9 +174,12 @@ export function Site() {
 
       <footer className="site-footer">
         <a className="wordmark wordmark--footer" href="#top">
-          <span className="wordmark__symbol" aria-hidden="true">
-            MB
-          </span>
+          <img
+            alt=""
+            aria-hidden="true"
+            className="wordmark__symbol"
+            src="/mascot.png"
+          />
           <span className="wordmark__name">Model Battleground</span>
         </a>
         <p>Independent comparisons start with an honest prompt.</p>
