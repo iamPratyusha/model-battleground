@@ -7,14 +7,14 @@ fail-closed npm dependency-script policy before installing dependencies.
 
 **Acceptance criteria:**
 - [x] Git ignores `node_modules`, build output, local environment files, and
-  Wrangler local state.
+  Wrangler and Cloudflare Vite local state.
 - [x] npm dependency lifecycle scripts are disabled by default.
 - [x] The policy does not contain real credentials or tokens.
 
 **Verification:**
 - [x] `npm config get ignore-scripts` reports `true` from the project root.
-- [x] `git check-ignore` confirms representative local secret/build paths are
-  ignored.
+- [x] `git check-ignore` confirms representative local secret/build paths and
+  Cloudflare Vite output/state paths are ignored.
 
 **Dependencies:** None
 
